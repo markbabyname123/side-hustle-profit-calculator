@@ -1,0 +1,2 @@
+# Side Hustle Profit Calculator
+Deploy this folder as a static Cloudflare Pages or GitHub Pages site, no build command. Open index.html locally to test. All assumptions are editable illustrations, not verified market averages. Add canonical URLs and XML sitemap after choosing domain. Hidden future-ad-slot is a placeholder; configure ad network and consent/privacy before activation. No paid APIs or accounts required. See page for data limitations.

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://side-hustle-profit-calculator.pages.dev/sitemap.xml

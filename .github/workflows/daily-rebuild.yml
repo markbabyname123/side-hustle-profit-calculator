@@ -1,0 +1,35 @@
+# Rebuilds side-hustle-profit-calculator from source/ (refreshes sitemap lastmod) and commits the result.
+# Deployment to Cloudflare Pages is done by the scheduled workflow in markbabyname123/civic-sites,
+# which holds the Cloudflare token. Nothing here depends on any personal computer.
+name: Daily rebuild
+on:
+  schedule:
+    - cron: "5 11 * * *"
+  push:
+    branches: [main]
+    paths-ignore: ["dist/**"]
+  workflow_dispatch: {}
+permissions:
+  contents: write
+  actions: write
+concurrency: { group: rebuild, cancel-in-progress: false }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - run: python build.py side-hustle-profit-calculator
+      - name: Commit rebuilt site if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dist
+          git diff --cached --quiet || git commit -m "Daily rebuild of dist [skip ci]"
+          git push
+      - name: Keepalive (stop GitHub disabling this schedule after 60 idle days)
+        if: always()
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/daily-rebuild.yml/enable" || true
